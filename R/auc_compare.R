@@ -150,7 +150,7 @@ auc_compare <- function(df, compare_values, filter_value, time_col = "time", out
     filter_str = paste0(compare_col, " %in% c('", compare_values[1], "', '", compare_values[2], "') & ", filter_col, " == '", filter_value,
         "'")
     comp_df = dplyr::select(df, dplyr::one_of(c(time_col, outcome_col, compare_col, over_col, n_col, n_p_col, n_n_col, filter_col))) %>%
-        dplyr::filter_(filter_str)
+        dplyr::filter(!!rlang::parse_expr(filter_str))
     n_datasets = length(unique(comp_df[, over_col]))
     dataset_z_scores = rep(NA, n_datasets)
     for (dataset_ix in seq_along(unique(comp_df[, over_col]))) {
